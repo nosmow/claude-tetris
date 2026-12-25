@@ -563,6 +563,10 @@ resetRecordsBtn.addEventListener('click', () => {
 
 resetRecordsBtn.addEventListener('blur', disarmReset);
 
+function isPlaying() {
+  return started && !paused && !gameOver;
+}
+
 function togglePause() {
   if (!started || gameOver) return;
   paused = !paused;
@@ -626,7 +630,7 @@ document.addEventListener('keydown', e => {
     else togglePause();
     return;
   }
-  if (!started || paused || gameOver) { heldInMenu.add(e.code); return; }
+  if (!isPlaying()) { heldInMenu.add(e.code); return; }
   // Una tecla que ya venía pulsada desde el menú no actúa hasta soltarla y volver a pulsarla
   if (e.repeat && heldInMenu.has(e.code)) { e.preventDefault(); return; }
   heldInMenu.delete(e.code);
@@ -662,7 +666,11 @@ document.getElementById('level-up').addEventListener('click', () => changeStartL
 // ---- Apariencia: tema claro/oscuro + skin ----
 const themeToggle = document.getElementById('theme-toggle');
 const themeLabel = document.getElementById('theme-label');
-const skinButtons = document.querySelectorAll('#skin-picker button');
+const skinPicker = document.getElementById('skin-picker');
+const skinToggle = document.getElementById('skin-toggle');
+const skinCurrent = document.getElementById('skin-current');
+const skinList = document.getElementById('skin-list');
+const skinOptions = [...skinList.children];
 const titleLetters = document.querySelectorAll('.title span');
 
 function loadPref(key, isValid, fallback) {
@@ -691,7 +699,11 @@ function applyAppearance() {
   themeToggle.disabled = Boolean(skin.darkOnly);
   themeToggle.setAttribute('aria-pressed', String(isLight));
   themeLabel.textContent = isLight ? 'Claro' : 'Oscuro';
-  skinButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.setSkin === skinName)));
+  skinOptions.forEach(option => {
+    const selected = option.dataset.setSkin === skinName;
+    option.setAttribute('aria-selected', String(selected));
+    if (selected) skinCurrent.textContent = option.textContent;
+  });
   titleLetters.forEach((el, i) => el.style.setProperty('--c', skin.title[i]));
 
   // repinta también en inicio / pausa / game over
@@ -706,12 +718,80 @@ themeToggle.addEventListener('click', () => {
   themeToggle.blur(); // evita que Space reactive el botón
 });
 
-skinButtons.forEach(btn => btn.addEventListener('click', () => {
-  skinName = btn.dataset.setSkin;
+// ---- Desplegable de skins ----
+const isSkinMenuOpen = () => !skinList.classList.contains('hidden');
+
+function setSkinMenuOpen(open) {
+  skinList.classList.toggle('hidden', !open);
+  skinToggle.setAttribute('aria-expanded', String(open));
+}
+
+function openSkinMenu() {
+  setSkinMenuOpen(true);
+  skinOptions.find(option => option.dataset.setSkin === skinName).focus();
+}
+
+function closeSkinMenu() {
+  setSkinMenuOpen(false);
+  // Jugando se suelta el foco para que el teclado vuelva a la partida
+  if (isPlaying()) skinToggle.blur();
+  else skinToggle.focus();
+}
+
+function chooseSkin(option) {
+  skinName = option.dataset.setSkin;
   savePref('skin', skinName);
   applyAppearance();
-  btn.blur();
-}));
+  closeSkinMenu();
+}
+
+skinToggle.addEventListener('click', () => (isSkinMenuOpen() ? closeSkinMenu() : openSkinMenu()));
+skinOptions.forEach(option => option.addEventListener('click', () => chooseSkin(option)));
+
+skinPicker.addEventListener('keydown', e => {
+  const isAccept = e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space';
+  if (isAccept && e.repeat) e.preventDefault(); // mantenerla pulsada no debe reabrir ni elegir
+  if (!isSkinMenuOpen()) {
+    if (!isPlaying() && (e.code === 'ArrowDown' || e.code === 'ArrowUp')) {
+      e.preventDefault();
+      openSkinMenu();
+    }
+    return;
+  }
+
+  // Con la lista abierta el teclado es suyo: ni mueve piezas ni alterna la pausa
+  e.stopPropagation();
+  heldInMenu.add(e.code);
+  const index = skinOptions.indexOf(document.activeElement);
+  const last = skinOptions.length - 1;
+  let target;
+  switch (e.code) {
+    case 'ArrowDown': target = Math.min(last, index + 1); break;
+    case 'ArrowUp': target = Math.max(0, index - 1); break;
+    case 'Home': target = 0; break;
+    case 'End': target = last; break;
+    case 'Escape':
+      e.preventDefault();
+      closeSkinMenu();
+      return;
+    default:
+      if (isAccept && index !== -1) {
+        e.preventDefault();
+        if (!e.repeat) chooseSkin(skinOptions[index]);
+      }
+      return;
+  }
+  e.preventDefault();
+  skinOptions[target].focus();
+});
+
+// Se cierra al hacer clic fuera o al salir el foco (Tab, formulario de récord…)
+document.addEventListener('pointerdown', e => {
+  if (!skinPicker.contains(e.target)) setSkinMenuOpen(false);
+});
+skinPicker.addEventListener('focusout', e => {
+  if (e.relatedTarget && !skinPicker.contains(e.relatedTarget)) setSkinMenuOpen(false);
+});
 
 applyAppearance();
 showStart();

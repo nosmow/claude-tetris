@@ -10,13 +10,6 @@
   <div class="wrapper">
     <h1 class="title" aria-label="Tetris"><span style="--c: #4dd0e1">T</span><span style="--c: #ffd54f">E</span><span style="--c: #ba68c8">T</span><span style="--c: #81c784">R</span><span style="--c: #e57373">I</span><span style="--c: #7986cb">S</span></h1>
 
-    <div id="skin-picker" class="skin-picker" role="group" aria-label="Skin">
-      <button type="button" data-set-skin="retro" aria-pressed="true">Retro</button>
-      <button type="button" data-set-skin="neon" aria-pressed="false">Neon</button>
-      <button type="button" data-set-skin="pastel" aria-pressed="false">Pastel</button>
-      <button type="button" data-set-skin="pixel" aria-pressed="false">Pixel art</button>
-    </div>
-
     <div class="game-area">
     <div class="game-container">
       <canvas id="board" width="300" height="600"></canvas>
@@ -46,6 +39,21 @@
             <span class="toggle-track"><span class="toggle-thumb"></span></span>
             <span id="theme-label">Oscuro</span>
           </button>
+        </div>
+
+        <div class="panel-section">
+          <span class="label" id="skin-label">SKIN</span>
+          <div id="skin-picker" class="skin-picker">
+            <button id="skin-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="skin-list" aria-labelledby="skin-label skin-current">
+              <span id="skin-current">Retro</span>
+            </button>
+            <ul id="skin-list" class="hidden" role="listbox" aria-labelledby="skin-label">
+              <li role="option" tabindex="-1" data-set-skin="retro">Retro</li>
+              <li role="option" tabindex="-1" data-set-skin="neon">Neon</li>
+              <li role="option" tabindex="-1" data-set-skin="pastel">Pastel</li>
+              <li role="option" tabindex="-1" data-set-skin="pixel">Pixel art</li>
+            </ul>
+          </div>
         </div>
 
         <div class="panel-section controls">

@@ -45,7 +45,7 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Menú de pausa**: reanudar, reiniciar, ver controles y elegir el **nivel inicial** (1–10) de la próxima partida.
 - **Game Over** con reinicio y selector de nivel inicial.
-- **Skins**: Retro, Neon, Pastel y Pixel art; se cambian sin recargar y la preferencia se guarda en `localStorage`. Neon usa siempre fondo negro (desactiva el tema claro).
+- **Skins**: Retro, Neon, Pastel y Pixel art; se eligen en el desplegable **SKIN** del panel lateral, se cambian sin recargar y la preferencia se guarda en `localStorage`. Neon usa siempre fondo negro (desactiva el tema claro).
 - **Records locales** (`localStorage`): top 5 con nombre, mejor combo (piezas consecutivas que limpian línea) y líneas máximas en una partida. Se ven en la pantalla de inicio y al terminar, y se pueden borrar.
 
 ---
@@ -102,7 +102,7 @@ El juego se compone de tres archivos que cooperan:
 Define la estructura visual:
 
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
-- Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
+- Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza, tema claro/oscuro, desplegable de skins y la lista de controles.
 - Un overlay para la **pantalla de inicio** (records), **PAUSA** y **GAME OVER**.
 
 ### 2. `style.css`
