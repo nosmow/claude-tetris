@@ -10,6 +10,13 @@
   <div class="wrapper">
     <h1 class="title" aria-label="Tetris"><span style="--c: #4dd0e1">T</span><span style="--c: #ffd54f">E</span><span style="--c: #ba68c8">T</span><span style="--c: #81c784">R</span><span style="--c: #e57373">I</span><span style="--c: #7986cb">S</span></h1>
 
+    <div id="skin-picker" class="skin-picker" role="group" aria-label="Skin">
+      <button type="button" data-set-skin="retro" aria-pressed="true">Retro</button>
+      <button type="button" data-set-skin="neon" aria-pressed="false">Neon</button>
+      <button type="button" data-set-skin="pastel" aria-pressed="false">Pastel</button>
+      <button type="button" data-set-skin="pixel" aria-pressed="false">Pixel art</button>
+    </div>
+
     <div class="game-area">
     <div class="game-container">
       <canvas id="board" width="300" height="600"></canvas>
@@ -48,7 +55,7 @@
             <li><kbd>↑</kbd> rotar</li>
             <li><kbd>↓</kbd> bajar</li>
             <li><kbd>Space</kbd> caída</li>
-            <li><kbd>P</kbd> pausa</li>
+            <li><kbd>P</kbd><kbd>Esc</kbd> pausa</li>
           </ul>
         </div>
       </aside>
@@ -58,7 +65,50 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
-        <button id="restart-btn">Reiniciar</button>
+        <form id="name-form" class="hidden" autocomplete="off">
+          <label for="name-input" id="name-label"></label>
+          <div class="name-row">
+            <input id="name-input" type="text" maxlength="12" placeholder="Jugador" />
+            <button type="submit">Guardar</button>
+          </div>
+        </form>
+        <section id="records" class="records hidden" aria-label="Records">
+          <p class="label">TOP 5</p>
+          <table>
+            <thead><tr><th>#</th><th>Nombre</th><th>Puntos</th></tr></thead>
+            <tbody id="records-body"></tbody>
+          </table>
+          <dl class="records-stats">
+            <div><dt>Mejor combo</dt><dd id="best-combo">0</dd></div>
+            <div><dt>Líneas máximas</dt><dd id="max-lines">0</dd></div>
+          </dl>
+        </section>
+        <div id="menu-main" class="menu">
+          <button id="resume-btn" class="menu-btn primary" type="button">Reanudar</button>
+          <button id="restart-btn" class="menu-btn" type="button">Reiniciar</button>
+          <button id="controls-btn" class="menu-btn" type="button">Ver controles</button>
+          <div class="level-picker" role="group" aria-labelledby="level-picker-label">
+            <span class="label" id="level-picker-label">NIVEL INICIAL</span>
+            <div class="stepper">
+              <button id="level-down" type="button" aria-label="Bajar nivel inicial">−</button>
+              <output id="start-level" class="value">1</output>
+              <button id="level-up" type="button" aria-label="Subir nivel inicial">+</button>
+            </div>
+            <span class="hint">Se aplica en la próxima partida</span>
+          </div>
+        </div>
+
+        <div id="menu-controls" class="menu controls hidden">
+          <ul>
+            <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+            <li><kbd>↑</kbd><kbd>X</kbd> rotar</li>
+            <li><kbd>↓</kbd> bajar más rápido (+1/fila)</li>
+            <li><kbd>Space</kbd> caída instantánea (+2/celda)</li>
+            <li><kbd>P</kbd><kbd>Esc</kbd> pausar / reanudar</li>
+          </ul>
+          <button id="back-btn" class="menu-btn primary" type="button">Volver</button>
+        </div>
+        <button id="reset-records" type="button" class="hidden">Borrar records</button>
       </div>
     </div>
     </div>

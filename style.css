@@ -12,8 +12,8 @@
   --kbd-border: #3a3a5a;
   --kbd-text: #aaa;
   --grid: #22222e;
-  --overlay-bg: var(--overlay-bg);
-  --shadow: var(--shadow);
+  --overlay-bg: rgba(15, 15, 23, 0.85);
+  --shadow: rgba(0, 0, 0, 0.5);
   --danger: #e57373;
 }
 
@@ -34,6 +34,102 @@
   --overlay-bg: rgba(241, 242, 248, 0.8);
   --shadow: rgba(40, 50, 90, 0.2);
   --danger: #d32f2f;
+}
+
+/* ---- Skins (retro = variables base) ---- */
+[data-skin="neon"] {
+  --bg: #000000;
+  --text: #e8f8ff;
+  --surface: #000000;
+  --border: #00b8c4;
+  --label: #c65cff;
+  --muted: #8fa3b8;
+  --accent: #00f0ff;
+  --accent-hover: #8ffaff;
+  --accent-text: #000000;
+  --kbd-bg: #0a0a14;
+  --kbd-border: #c04dff;
+  --kbd-text: #d9b3ff;
+  --grid: #14141f;
+  --overlay-bg: rgba(0, 0, 0, 0.8);
+  --shadow: rgba(0, 240, 255, 0.35);
+  --danger: #ff3b6b;
+}
+
+[data-skin="pastel"] {
+  --bg: #2b2738;
+  --text: #f0e9f7;
+  --surface: #363046;
+  --border: #51486a;
+  --label: #a99bc4;
+  --muted: #b8adca;
+  --accent: #d3b5ec;
+  --accent-hover: #e4d0f5;
+  --accent-text: #2b2738;
+  --kbd-bg: #433b57;
+  --kbd-border: #5f547a;
+  --kbd-text: #d9cde8;
+  --grid: #423a55;
+  --overlay-bg: rgba(43, 39, 56, 0.8);
+  --shadow: rgba(0, 0, 0, 0.25);
+  --danger: #f6aeb0;
+}
+
+[data-skin="pastel"][data-theme="light"] {
+  --bg: #fdf3f7;
+  --text: #574b66;
+  --surface: #fffdfe;
+  --border: #ecd5e3;
+  --label: #8b7599;
+  --muted: #776886;
+  --accent: #8a5fb0;
+  --accent-hover: #a27ac6;
+  --accent-text: #ffffff;
+  --kbd-bg: #f7e8f1;
+  --kbd-border: #e3c9da;
+  --kbd-text: #6b5a7c;
+  --grid: #f6eaf1;
+  --overlay-bg: rgba(253, 243, 247, 0.8);
+  --shadow: rgba(190, 140, 180, 0.25);
+  --danger: #c4566a;
+}
+
+[data-skin="pixel"] {
+  --bg: #181028;
+  --text: #f8f8f8;
+  --surface: #080818;
+  --border: #5868a8;
+  --label: #8c98d0;
+  --muted: #a8b0d0;
+  --accent: #f8d800;
+  --accent-hover: #fcf0a0;
+  --accent-text: #181028;
+  --kbd-bg: #283060;
+  --kbd-border: #5868a8;
+  --kbd-text: #f8f8f8;
+  --grid: #181830;
+  --overlay-bg: rgba(24, 16, 40, 0.8);
+  --shadow: rgba(0, 0, 0, 0.5);
+  --danger: #ff6858;
+}
+
+[data-skin="pixel"][data-theme="light"] {
+  --bg: #c8d8a0;
+  --text: #203018;
+  --surface: #e8f0c8;
+  --border: #405830;
+  --label: #405830;
+  --muted: #405030;
+  --accent: #305820;
+  --accent-hover: #487838;
+  --accent-text: #f8f8e8;
+  --kbd-bg: #d8e4b0;
+  --kbd-border: #607848;
+  --kbd-text: #203018;
+  --grid: #d8e2b4;
+  --overlay-bg: rgba(200, 216, 160, 0.8);
+  --shadow: rgba(32, 48, 24, 0.3);
+  --danger: #a82818;
 }
 
 *, *::before, *::after {
@@ -160,7 +256,10 @@ kbd {
 /* ---- Overlay ---- */
 .overlay {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 300px;  /* solo cubre el tablero: el panel (tema) sigue accesible */
+  height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -169,8 +268,8 @@ kbd {
   border-radius: 4px;
 }
 
-.overlay.hidden {
-  display: none;
+.hidden {
+  display: none !important;
 }
 
 .overlay-box {
@@ -194,22 +293,203 @@ kbd {
   color: var(--accent);
 }
 
-#restart-btn {
+/* ---- Menú (pausa / game over) ---- */
+.menu {
+  width: 240px;
   margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-btn,
+.stepper button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.menu-btn {
+  padding: 10px 28px;
+  letter-spacing: 1px;
+}
+
+.menu-btn:hover,
+.stepper button:hover {
+  border-color: var(--accent);
+}
+
+.menu-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.menu-btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.menu-btn:focus-visible,
+.stepper button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.level-picker {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.level-picker .label,
+.level-picker .hint {
+  color: var(--muted);
+}
+
+.level-picker .hint {
+  font-size: 11px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepper button {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+}
+
+.stepper .value {
+  width: 48px;
+}
+
+/* ---- Records ---- */
+#overlay-score:empty {
+  display: none;
+}
+
+#name-form {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#name-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.name-row {
+  display: flex;
+  gap: 6px;
+}
+
+#name-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  user-select: text;
+}
+
+.name-row button {
   background: var(--accent);
   color: var(--accent-text);
   border: none;
   border-radius: 6px;
-  padding: 10px 28px;
-  font-size: 14px;
+  padding: 0 12px;
   font-weight: 700;
   cursor: pointer;
-  letter-spacing: 1px;
-  transition: background 0.15s;
 }
 
-#restart-btn:hover {
-  background: var(--accent-hover);
+.records {
+  width: 240px;
+}
+
+.records table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.records th {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.records th,
+.records td {
+  padding: 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.records th:last-child,
+.records td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.records .current-record td {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.records-stats {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.records-stats div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.records-stats dt {
+  color: var(--muted);
+}
+
+.records-stats dd {
+  font-weight: 700;
+}
+
+#reset-records {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#reset-records:hover,
+#reset-records.armed {
+  color: var(--danger);
 }
 
 /* ---- Toggle de tema ---- */
@@ -258,4 +538,94 @@ kbd {
 
 #theme-toggle[aria-pressed="true"] .toggle-thumb {
   transform: translateX(14px);
+}
+
+#theme-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: var(--border);
+}
+
+/* ---- Selector de skin ---- */
+.skin-picker {
+  display: flex;
+  gap: 6px;
+}
+
+.skin-picker button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skin-picker button:hover {
+  border-color: var(--accent);
+}
+
+.skin-picker button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skin-picker button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* ---- Detalles por skin ---- */
+[data-skin="neon"] .value,
+[data-skin="neon"] #overlay-title {
+  text-shadow: 0 0 10px currentColor;
+}
+
+[data-skin="neon"] #next-canvas {
+  box-shadow: 0 0 16px var(--shadow);
+}
+
+[data-skin="pastel"] .title span {
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--c), #4a3560 45%);
+}
+
+[data-skin="pastel"] #board,
+[data-skin="pastel"] #next-canvas {
+  border-radius: 10px;
+}
+
+[data-skin="pixel"] body {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+[data-skin="pixel"] .title span {
+  text-shadow: 4px 4px 0 #000;
+}
+
+[data-skin="pixel"] #board,
+[data-skin="pixel"] #next-canvas {
+  border-width: 3px;
+  border-radius: 0;
+  box-sizing: content-box; /* el borde grueso no debe encoger el canvas */
+}
+
+[data-skin="pixel"] .skin-picker button,
+[data-skin="pixel"] #theme-toggle,
+[data-skin="pixel"] .menu-btn,
+[data-skin="pixel"] .stepper button,
+[data-skin="pixel"] .name-row button,
+[data-skin="pixel"] #name-input,
+[data-skin="pixel"] kbd,
+[data-skin="pixel"] .toggle-track,
+[data-skin="pixel"] .toggle-thumb {
+  border-radius: 0;
+}
+
+[data-skin="pixel"] .overlay {
+  width: 306px; /* tablero + borde de 3px */
+  height: 606px;
 }
